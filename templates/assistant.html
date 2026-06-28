@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}AI Assistant{% endblock %}
+
+{% block content %}
+<div class="chat-page">
+ <!-- Sidebar -->
+ <div class="chat-sidebar">
+  <div class="cs-head">
+   <h3>AI Expert</h3>
+   <p class="online-label">● Online — AI-powered</p>
+  </div>
+  <div class="cs-topics">
+   <div class="topic-group">Phishing</div>
+   <button class="topic-btn" onclick="askTopic('What exactly is phishing and how do attackers execute it step by step?')">What is Phishing?</button>
+   <button class="topic-btn" onclick="askTopic('How can I identify a phishing email? What are all the warning signs?')">Identify Phishing Email</button>
+   <button class="topic-btn" onclick="askTopic('Explain the difference between spear phishing and regular phishing with examples.')">Spear vs Regular</button>
+   <button class="topic-btn" onclick="askTopic('How do attackers create convincing fake phishing websites?')">Fake Websites</button>
+
+   <div class="topic-group">Smishing</div>
+   <button class="topic-btn" onclick="askTopic('What is smishing? Give me real examples of smishing SMS messages.')">What is Smishing?</button>
+   <button class="topic-btn" onclick="askTopic('What are the most common smishing tactics used by cybercriminals in 2024?')">Smishing Tactics</button>
+   <button class="topic-btn" onclick="askTopic('I received a suspicious SMS about my bank account being blocked. What should I do?')">Bank SMS Scam</button>
+
+   <div class="topic-group">Incident Response</div>
+   <button class="topic-btn" onclick="askTopic('I clicked a phishing link. What should I do immediately to protect myself?')">Clicked a Bad Link</button>
+   <button class="topic-btn" onclick="askTopic('I gave my bank credentials to a phishing site. What are the urgent steps I must take?')">Credentials Stolen</button>
+   <button class="topic-btn" onclick="askTopic('How should organizations train employees to resist phishing and social engineering attacks?')">Employee Training</button>
+
+   <div class="topic-group">Analysis</div>
+   <button class="topic-btn" onclick="askTopic('What technical signals make a URL look suspicious from a cybersecurity perspective?')">URL Red Flags</button>
+   <button class="topic-btn" onclick="askTopic('What are the best tools available to verify if a URL is safe before clicking?')">Safety Tools</button>
+  </div>
+  <div class="cs-foot">
+   <div class="ai-status-box">
+    <div class="ai-av-sm">AI</div>
+    <div>
+     <div class="mono" style="font-size:11px;color:#202124;font-weight:700">PhishGuard AI</div>
+     <div class="mono" style="font-size:9px;color:var(--green)">● Active</div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- Chat Area -->
+ <div class="chat-main">
+  <div class="chat-messages" id="chat-messages">
+   <!-- Welcome message -->
+   <div class="chat-msg ai-msg">
+    <div class="msg-av ai-av" style="font-size: 11px; font-weight: bold; background: #e8f0fe; color: #1a73e8; display: flex; align-items: center; justify-content: center;">AI</div>
+    <div class="msg-body">
+     <div class="msg-bubble ai-bubble">
+      <strong>Welcome to PhishGuard AI</strong> — your expert cybersecurity assistant.<br><br>
+      I can help you:<br>
+      • <strong>Analyze</strong> suspicious URLs, SMS messages, and emails<br>
+      • <strong>Explain</strong> phishing and smishing attack tactics<br>
+      • <strong>Guide</strong> you through incident response<br>
+      • <strong>Teach</strong> you to recognize and avoid cyber threats<br><br>
+      What would you like to know?
+     </div>
+     <div class="msg-time">Just now</div>
+    </div>
+   </div>
+  </div>
+
+  <div class="chat-input-area">
+   <div class="chat-suggestions" id="chat-sugs">
+    <button class="sug-chip" onclick="useSuggestion(this)">What is smishing?</button>
+    <button class="sug-chip" onclick="useSuggestion(this)">How to spot phishing email?</button>
+    <button class="sug-chip" onclick="useSuggestion(this)">I clicked a bad link — help!</button>
+    <button class="sug-chip" onclick="useSuggestion(this)">Are shortened URLs dangerous?</button>
+    <button class="sug-chip" onclick="useSuggestion(this)">Explain spear phishing</button>
+   </div>
+   <div class="chat-row">
+    <textarea id="chat-inp" class="chat-ta" rows="1"
+     placeholder="Ask anything about phishing, smishing, cybersecurity..."
+     onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"
+     oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,140)+'px'"></textarea>
+    <button id="chat-send" class="chat-send-btn" onclick="sendChat()">➤</button>
+   </div>
+  </div>
+ </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
+{% endblock %}

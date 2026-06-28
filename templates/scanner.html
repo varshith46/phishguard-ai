@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Threat Detector{% endblock %}
+
+{% block content %}
+<section class="section">
+ <div class="container-lg">
+  <div class="section-head" style="margin-bottom:32px">
+   <span class="label">// AI Threat Detector</span>
+   <h2>Scan for Phishing &amp; Smishing</h2>
+   <p>Real-time AI + ML analysis of URLs, SMS messages, and email links</p>
+  </div>
+
+  <div class="scanner-layout">
+   <!-- MAIN SCANNER -->
+   <div>
+    <div class="scanner-card">
+     <!-- Tabs -->
+     <div class="scan-tabs">
+      <button class="scan-tab active" data-tab="url" onclick="switchTab('url',this)">URL / Website</button>
+      <button class="scan-tab" data-tab="sms" onclick="switchTab('sms',this)">SMS / Smishing</button>
+      <button class="scan-tab" data-tab="email" onclick="switchTab('email',this)">Email Link</button>
+     </div>
+
+     <div class="scanner-body">
+      <!-- URL Panel -->
+      <div class="scan-panel active" id="panel-url">
+       <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="prog-url"></div></div>
+        <div class="status-txt" id="stat-url"></div>
+       </div>
+       <!-- URL Step progress visual dots -->
+       <div class="scan-steps-visual" id="steps-url" style="display:none">
+        <div class="scan-steps-line" id="line-url"></div>
+        <div class="scan-step-dot active" id="dot-url-0" title="Parsing URL structure"></div>
+        <div class="scan-step-dot" id="dot-url-1" title="Checking domain patterns"></div>
+        <div class="scan-step-dot" id="dot-url-2" title="Resolving DNS">📡</div>
+        <div class="scan-step-dot" id="dot-url-3" title="Running GBC Classifier"></div>
+        <div class="scan-step-dot" id="dot-url-4" title="Groq AI Deep Analysis"></div>
+       </div>
+       <div class="input-wrap">
+        <input class="scan-field" id="inp-url" type="url"
+         placeholder="https://suspicious-login.com/verify?token=..."
+         onkeydown="if(event.key==='Enter')runScan('url')">
+        <button class="scan-inline-btn" id="btn-url" onclick="runScan('url')"></button>
+       </div>
+       <div class="scan-foot">
+        <span class="scan-hint">Enter full URL including https://</span>
+        <span class="ai-label"><span class="pulse-dot"></span> Llama 3.1 AI + GBC ML</span>
+       </div>
+       <div id="res-url" class="result-wrap hidden"></div>
+      </div>
+
+      <!-- SMS Panel -->
+      <div class="scan-panel" id="panel-sms">
+       <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="prog-sms"></div></div>
+        <div class="status-txt" id="stat-sms"></div>
+       </div>
+       <!-- SMS Step progress visual dots -->
+       <div class="scan-steps-visual" id="steps-sms" style="display:none">
+        <div class="scan-steps-line" id="line-sms"></div>
+        <div class="scan-step-dot active" id="dot-sms-0" title="Extracting text"></div>
+        <div class="scan-step-dot" id="dot-sms-1" title="Detecting urgency"></div>
+        <div class="scan-step-dot" id="dot-sms-2" title="Scanning credentials"></div>
+        <div class="scan-step-dot" id="dot-sms-3" title="Checking links"></div>
+        <div class="scan-step-dot" id="dot-sms-4" title="Groq AI Deep Analysis"></div>
+       </div>
+       <textarea class="scan-field" id="inp-sms" rows="4"
+        placeholder="Paste suspicious SMS here...&#10;&#10;Example: 'Your HDFC account blocked. Verify now: http://hdfc-secure.xyz'"></textarea>
+       <div class="scan-foot" style="margin-bottom:12px">
+        <span class="scan-hint">Paste the complete SMS message</span>
+        <span class="ai-label"><span class="pulse-dot"></span> Llama 3.1 AI</span>
+       </div>
+       <button class="btn btn-primary" style="width:100%;justify-content:center" id="btn-sms" onclick="runScan('sms')"> Analyze Message</button>
+       <div id="res-sms" class="result-wrap hidden"></div>
+      </div>
+
+      <!-- Email Panel -->
+      <div class="scan-panel" id="panel-email">
+       <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="prog-email"></div></div>
+        <div class="status-txt" id="stat-email"></div>
+       </div>
+       <!-- Email Step progress visual dots -->
+       <div class="scan-steps-visual" id="steps-email" style="display:none">
+        <div class="scan-steps-line" id="line-email"></div>
+        <div class="scan-step-dot active" id="dot-email-0" title="Parsing link"></div>
+        <div class="scan-step-dot" id="dot-email-1" title="Analyzing redirects"></div>
+        <div class="scan-step-dot" id="dot-email-2" title="Checking spoofing"></div>
+        <div class="scan-step-dot" id="dot-email-3" title="Running GBC Classifier"></div>
+        <div class="scan-step-dot" id="dot-email-4" title="Groq AI Deep Analysis"></div>
+       </div>
+       <div class="input-wrap">
+        <input class="scan-field" id="inp-email" type="url"
+         placeholder="https://click.track.mailer.xyz/r?dest=..."
+         onkeydown="if(event.key==='Enter')runScan('email')">
+        <button class="scan-inline-btn" id="btn-email" onclick="runScan('email')"></button>
+       </div>
+       <div class="scan-foot">
+        <span class="scan-hint">Copy the link from a suspicious email</span>
+        <span class="ai-label"><span class="pulse-dot"></span> Llama 3.1 AI + GBC ML</span>
+       </div>
+       <div id="res-email" class="result-wrap hidden"></div>
+      </div>
+     </div>
+    </div>
+
+    <!-- ML Model Status -->
+    <div class="model-status" id="model-status">
+     <span class="ms-dot" id="ms-dot"></span>
+     <span class="ms-text" id="ms-text">Checking ML model...</span>
+    </div>
+   </div>
+
+   <!-- SIDEBAR -->
+   <div class="scanner-sidebar">
+    <div class="sidebar-card">
+     <div class="sidebar-title">Threat Radar</div>
+     <div class="meter-item">
+      <div class="meter-row"><span class="meter-name">Phishing URLs</span><span class="meter-pct" style="color:var(--red)">74%</span></div>
+      <div class="meter-track"><div class="meter-bar" style="width:74%;background:var(--red)"></div></div>
+     </div>
+     <div class="meter-item">
+      <div class="meter-row"><span class="meter-name">Smishing SMS</span><span class="meter-pct" style="color:var(--amber)">58%</span></div>
+      <div class="meter-track"><div class="meter-bar" style="width:58%;background:var(--amber)"></div></div>
+     </div>
+     <div class="meter-item">
+      <div class="meter-row"><span class="meter-name">Email Links</span><span class="meter-pct" style="color:var(--purple)">61%</span></div>
+      <div class="meter-track"><div class="meter-bar" style="width:61%;background:var(--purple)"></div></div>
+     </div>
+     <div class="meter-item">
+      <div class="meter-row"><span class="meter-name">Brand Spoofing</span><span class="meter-pct" style="color: #1a73e8">89%</span></div>
+      <div class="meter-track"><div class="meter-bar" style="width:89%;background:var(--cyan)"></div></div>
+     </div>
+     <p class="mono" style="font-size:9px;color:var(--muted);margin-top:10px">% of scanned items flagged as threats</p>
+    </div>
+
+    <div class="sidebar-card">
+     <div class="sidebar-title">Recent Scans</div>
+     <div id="recent-list">
+      <p class="mono" style="font-size:11px;color:var(--muted);text-align:center;padding:10px 0">No scans yet</p>
+     </div>
+    </div>
+
+    <div class="sidebar-card">
+     <div class="sidebar-title">Quick Tips</div>
+     <div class="tips">
+      <div class="tip"><span class="tip-n">01</span><span class="tip-t">Always check exact domain spelling before clicking</span></div>
+      <div class="tip"><span class="tip-n">02</span><span class="tip-t">HTTPS doesn't guarantee safety — phishers use SSL too</span></div>
+      <div class="tip"><span class="tip-n">03</span><span class="tip-t">Shortened URLs hide the real destination</span></div>
+      <div class="tip"><span class="tip-n">04</span><span class="tip-t">Banks never ask for OTPs via SMS</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+{% endblock %}

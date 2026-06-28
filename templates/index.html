@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- ═══ HERO ═══ -->
+<section class="section pg-hero">
+ <div class="container" style="max-width: 800px; margin: 0 auto; text-align: center;">
+
+  <div class="pg-pill scroll-reveal">
+   <span class="live-dot"></span>&nbsp; Antigravity Cognitive Security Auditing
+  </div>
+
+  <div class="floating-logo scroll-reveal" style="margin: 20px 0 28px;">
+   <svg width="80" height="80" viewBox="0 0 24 24" fill="none" style="display:block;margin:0 auto;filter:drop-shadow(0 0 28px rgba(99,163,255,0.5));">
+    <path d="M12 3L4 21H8L12 11L16 21H20L12 3Z" fill="url(#rl)"/>
+    <defs>
+     <linearGradient id="rl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#4285f4"/>
+      <stop offset="30%"  stop-color="#a04ef6"/>
+      <stop offset="70%"  stop-color="#ea4335"/>
+      <stop offset="100%" stop-color="#fbbc05"/>
+     </linearGradient>
+    </defs>
+   </svg>
+  </div>
+
+  <h1 class="pg-hero-title scroll-reveal">PhishGuard Security Portal</h1>
+  <p class="pg-hero-sub scroll-reveal">
+   Scan and verify links, text messages, and email structures — weightlessly.
+   Powered by a 30-point ML classifier and real-time Llama 3.1 AI verification.
+  </p>
+
+  <div class="pg-hero-btns scroll-reveal">
+   <a href="{{ url_for('scanner') }}" class="btn btn-primary">Scan a Threat</a>
+   <a href="{{ url_for('assistant') }}" class="btn btn-ghost">Consult AI Assistant</a>
+  </div>
+
+  <!-- Metrics row — glass card -->
+  <div class="pg-metrics scroll-reveal">
+   <div class="pg-metric">
+    <div class="pg-metric-val">96.6%</div>
+    <div class="pg-metric-label">Classifier Accuracy</div>
+   </div>
+   <div class="pg-metric">
+    <div class="pg-metric-val">30+</div>
+    <div class="pg-metric-label">Heuristic Signals</div>
+   </div>
+   <div class="pg-metric">
+    <div class="pg-metric-val">Real-Time</div>
+    <div class="pg-metric-label">AI Verification</div>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- ═══ FEATURES ═══ -->
+<section class="section pg-features-section">
+ <div class="container">
+  <div class="section-head" style="text-align:center;margin-bottom:48px;">
+   <span class="pg-label">Platform Capabilities</span>
+   <h2 class="pg-section-title scroll-reveal">Everything You Need to Stay Safe</h2>
+   <p class="pg-section-sub scroll-reveal">A complete threat detection and training platform powered by AI</p>
+  </div>
+
+  <div class="features-grid">
+   <div class="feature-card scroll-stagger">
+    <div class="feature-icon" style="background:linear-gradient(135deg,#4285f4,#1a73e8);">🔗</div>
+    <h3>URL Phishing Detector</h3>
+    <p>Paste any URL and get instant AI-powered analysis. Detects brand impersonation, suspicious domains, credential harvesting pages, and malicious redirects.</p>
+    <a href="{{ url_for('scanner') }}" class="btn btn-ghost btn-sm">Try Scanner</a>
+   </div>
+
+   <div class="feature-card scroll-stagger">
+    <div class="feature-icon" style="background:linear-gradient(135deg,#a04ef6,#7c3aed);">📱</div>
+    <h3>SMS Smishing Analyzer</h3>
+    <p>Analyze suspicious text messages for smishing patterns. Detects urgency tactics, prize scams, bank impersonation, and embedded malicious links.</p>
+    <a href="{{ url_for('scanner') }}" class="btn btn-ghost btn-sm">Try Analyzer</a>
+   </div>
+
+   <div class="feature-card scroll-stagger">
+    <div class="feature-icon" style="background:linear-gradient(135deg,#ea4335,#c62828);">🤖</div>
+    <h3>AI Expert Assistant</h3>
+    <p>Chat with our AI-powered cybersecurity expert. Ask questions, get analysis of suspicious content, and learn how to protect yourself.</p>
+    <a href="{{ url_for('assistant') }}" class="btn btn-ghost btn-sm">Open AI Chat</a>
+   </div>
+
+   <div class="feature-card scroll-stagger">
+    <div class="feature-icon" style="background:linear-gradient(135deg,#fbbc05,#f57c00);">🛡️</div>
+    <h3>Threat Intelligence</h3>
+    <p>Comprehensive library of phishing types, smishing tactics, real-world attack case studies, and up-to-date threat profiles.</p>
+    <a href="{{ url_for('threats') }}" class="btn btn-ghost btn-sm">View Threats</a>
+   </div>
+
+   <div class="feature-card scroll-stagger">
+    <div class="feature-icon" style="background:linear-gradient(135deg,#10b981,#059669);">📚</div>
+    <h3>Prevention Training</h3>
+    <p>Learn to recognize and avoid phishing attacks with step-by-step guides, red flag checklists, and best practices for individuals and organizations.</p>
+    <a href="{{ url_for('prevention') }}" class="btn btn-ghost btn-sm">Learn Defense</a>
+   </div>
+
+   <div class="feature-card scroll-stagger">
+    <div class="feature-icon" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">🧠</div>
+    <h3>Phishing IQ Quiz</h3>
+    <p>Test your ability to identify scams with 10 realistic email and SMS scenarios. Get your score, streak, and cyber security rating.</p>
+    <a href="{{ url_for('quiz') }}" class="btn btn-ghost btn-sm">Take Quiz</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="section pg-how-section">
+ <div class="container">
+  <div class="section-head" style="text-align:center;margin-bottom:48px;">
+   <span class="pg-label">How It Works</span>
+   <h2 class="pg-section-title scroll-reveal">AI-Driven Threat Analysis</h2>
+   <p class="pg-section-sub scroll-reveal">ML classification + Llama AI for accurate, explainable threat verdicts in seconds</p>
+  </div>
+
+  <div class="steps-row">
+   <div class="how-step scroll-stagger">
+    <div class="how-num" style="background:linear-gradient(135deg,#4285f4,#93c5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">01</div>
+    <h3>Submit Input</h3>
+    <p>Paste your URL, SMS message, or email link</p>
+   </div>
+   <div class="how-arrow">→</div>
+   <div class="how-step scroll-stagger">
+    <div class="how-num" style="background:linear-gradient(135deg,#a04ef6,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">02</div>
+    <h3>Feature Extraction</h3>
+    <p>30+ signals extracted: SSL, domain age, keywords</p>
+   </div>
+   <div class="how-arrow">→</div>
+   <div class="how-step scroll-stagger">
+    <div class="how-num" style="background:linear-gradient(135deg,#ea4335,#fca5a5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">03</div>
+    <h3>ML + AI Analysis</h3>
+    <p>Gradient Boosting + Llama AI deep analysis</p>
+   </div>
+   <div class="how-arrow">→</div>
+   <div class="how-step scroll-stagger">
+    <div class="how-num" style="background:linear-gradient(135deg,#fbbc05,#fde68a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">04</div>
+    <h3>Verdict &amp; Report</h3>
+    <p>Risk score, confidence %, threat type, AI explanation</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="section pg-cta-section">
+ <div class="container" style="text-align:center;max-width:680px;">
+  <span class="badge badge-cyan" style="margin-bottom:24px;display:inline-block;">Free — No signup required</span>
+  <h2 class="pg-cta-title scroll-reveal">Don't Click That Link.<br>Scan It First.</h2>
+  <p class="pg-section-sub scroll-reveal" style="margin-bottom:36px;">Every phishing attack starts with a click. Our AI tells you in seconds whether that URL or SMS is safe — or a trap.</p>
+  <a href="{{ url_for('scanner') }}" class="btn btn-primary btn-lg">Scan Something Now →</a>
+ </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Index page — all interactivity handled by main.js
+</script>
+{% endblock %}

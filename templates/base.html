@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>{% block title %}PhishGuard AI{% endblock %} — Cyber Threat Detection</title>
+ <meta name="description" content="AI-powered phishing and smishing threat detection platform built with Flask and advanced machine learning.">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=4.0">
+ {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- BACKGROUND CANVAS SWIRL (z-index 0, behind everything) -->
+<canvas id="swirl-canvas"></canvas>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+ <div class="nav-inner">
+  <a href="{{ url_for('home') }}" class="nav-brand">
+   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
+    <path d="M12 3L4 21H8L12 11L16 21H20L12 3Z" fill="url(#navGrad)"/>
+    <defs>
+     <linearGradient id="navGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#4285f4"/>
+      <stop offset="35%"  stop-color="#a04ef6"/>
+      <stop offset="70%"  stop-color="#ea4335"/>
+      <stop offset="100%" stop-color="#fbbc05"/>
+     </linearGradient>
+    </defs>
+   </svg>
+   <span class="brand-text"><strong>Phish</strong>Guard <span style="font-size:11px;color:#4e6180;font-weight:400;">AI</span></span>
+  </a>
+
+  <ul class="nav-links" id="nav-links">
+   <li><a href="{{ url_for('home') }}"       {% if request.endpoint=='home'       %}class="active"{% endif %}>Home</a></li>
+   <li><a href="{{ url_for('scanner') }}"    {% if request.endpoint=='scanner'    %}class="active"{% endif %}>Detector</a></li>
+   <li><a href="{{ url_for('assistant') }}"  {% if request.endpoint=='assistant'  %}class="active"{% endif %}>AI Chat</a></li>
+   <li><a href="{{ url_for('threats') }}"    {% if request.endpoint=='threats'    %}class="active"{% endif %}>Threats</a></li>
+   <li><a href="{{ url_for('prevention') }}" {% if request.endpoint=='prevention' %}class="active"{% endif %}>Prevention</a></li>
+   <li><a href="{{ url_for('quiz') }}"       {% if request.endpoint=='quiz'       %}class="active"{% endif %}>Quiz</a></li>
+   <li><a href="{{ url_for('resources') }}"  {% if request.endpoint=='resources'  %}class="active"{% endif %}>Resources</a></li>
+  </ul>
+
+  <div class="nav-right">
+   <a href="{{ url_for('scanner') }}" class="nav-btn-pill">Scan Now →</a>
+  </div>
+ </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+<main id="main-content">
+ {% block content %}{% endblock %}
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+ <div class="footer-inner">
+  <div class="footer-brand">
+   <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+     <path d="M12 3L4 21H8L12 11L16 21H20L12 3Z" fill="url(#footGrad)"/>
+     <defs>
+      <linearGradient id="footGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+       <stop offset="0%"   stop-color="#4285f4"/>
+       <stop offset="100%" stop-color="#a04ef6"/>
+      </linearGradient>
+     </defs>
+    </svg>
+    <span style="font-family:var(--font-display);font-size:17px;font-weight:700;color:#e8edf5">Phish<em style="color:#63a3ff;font-style:normal">Guard</em> <span style="font-size:10px;color:#4e6180;font-weight:400;">AI</span></span>
+   </div>
+   <p>AI-powered phishing &amp; smishing detection. Final Year Project — CSE, BIHER Chennai.</p>
+  </div>
+  <div class="footer-col">
+   <h4>Platform</h4>
+   <a href="{{ url_for('scanner') }}">URL Detector</a>
+   <a href="{{ url_for('scanner') }}">SMS Analyzer</a>
+   <a href="{{ url_for('assistant') }}">AI Assistant</a>
+   <a href="{{ url_for('quiz') }}">Phishing Quiz</a>
+  </div>
+  <div class="footer-col">
+   <h4>Learn</h4>
+   <a href="{{ url_for('threats') }}">Threat Types</a>
+   <a href="{{ url_for('threats') }}">Real Cases</a>
+   <a href="{{ url_for('prevention') }}">Prevention</a>
+   <a href="{{ url_for('prevention') }}">Red Flags</a>
+  </div>
+  <div class="footer-col">
+   <h4>Report</h4>
+   <a href="https://safebrowsing.google.com/safebrowsing/report_phish/?hl=en" target="_blank" rel="noopener">Google Safe Browsing</a>
+   <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">Cyber Crime India</a>
+   <a href="https://ic3.gov" target="_blank" rel="noopener">IC3 (USA)</a>
+   <a href="{{ url_for('resources') }}">All Resources</a>
+  </div>
+ </div>
+ <div class="footer-bottom">
+  <p>© 2026 PhishGuard AI — Hybrid ML + LLM Approach for Real-Time Phishing &amp; Smishing Detection · BIHER Chennai</p>
+  <p>Built with <span style="color:#63a3ff">Advanced AI</span> + Machine Learning</p>
+ </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}?v=4.0"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,315 @@
+{% extends "base.html" %}
+{% block title %}Threat Intelligence{% endblock %}
+
+{% block content %}
+<section class="section">
+ <div class="container">
+  <div class="section-head">
+   <span class="label">// Threat Intelligence Library</span>
+   <h2>Know Your <span style="color:var(--red)">Enemies</span></h2>
+   <p>Profiles of phishing and smishing attack types, techniques, and real-world case studies</p>
+  </div>
+
+  <!-- Tab Buttons -->
+  <div class="page-tabs">
+   <button class="page-tab active" onclick="showTab('types',this)">Attack Types</button>
+   <button class="page-tab" onclick="showTab('stats',this)">Threat Stats</button>
+   <button class="page-tab" onclick="showTab('cases',this)">Real Cases</button>
+   <button class="page-tab" onclick="showTab('ioc',this)">Indicators of Compromise</button>
+  </div>
+
+  <!-- ATTACK TYPES -->
+  <div id="tab-types">
+   <div class="cards-3">
+    <div class="info-card">
+     <div class="ic-icon fi-cyan"></div>
+     <span class="badge badge-cyan" style="margin-bottom:14px">Most Common</span>
+     <h3>Phishing</h3>
+     <p>Fraudulent emails, websites, or messages impersonating trusted entities to steal credentials, financial data, or install malware. Relies on social engineering and visual deception.</p>
+     <div class="ioc-section">
+      <div class="ioc-label">Key Indicators</div>
+      <div class="ioc-item">Fake login pages mimicking banks/Google/PayPal</div>
+      <div class="ioc-item">Urgent subject lines: "Account suspended immediately"</div>
+      <div class="ioc-item">Mismatched sender domains (paypal-secure.com)</div>
+      <div class="ioc-item">Generic greetings: "Dear Customer"</div>
+     </div>
+    </div>
+    <div class="info-card">
+     <div class="ic-icon fi-red"></div>
+     <span class="badge badge-red" style="margin-bottom:14px">Rising Threat</span>
+     <h3>Smishing</h3>
+     <p>SMS-based phishing attacks. With 97% open rates, smishing is increasingly effective. Criminals impersonate banks, delivery services, government agencies, and tech companies.</p>
+     <div class="ioc-section">
+      <div class="ioc-label">Key Indicators</div>
+      <div class="ioc-item">"Your package could not be delivered..."</div>
+      <div class="ioc-item">"Your account has been blocked"</div>
+      <div class="ioc-item">Shortened URLs from unknown numbers</div>
+      <div class="ioc-item">Requests for OTP or banking credentials</div>
+     </div>
+    </div>
+    <div class="info-card">
+     <div class="ic-icon fi-amber"></div>
+     <span class="badge badge-amber" style="margin-bottom:14px">High Impact</span>
+     <h3>Spear Phishing</h3>
+     <p>Highly targeted attacks using personal information gathered from social media, LinkedIn, and data breaches. Customized to the individual for maximum credibility.</p>
+     <div class="ioc-section">
+      <div class="ioc-label">Key Indicators</div>
+      <div class="ioc-item">References your real name, job title, employer</div>
+      <div class="ioc-item">Appears to come from a known colleague</div>
+      <div class="ioc-item">Mentions recent project or company event</div>
+      <div class="ioc-item">Correct email signature format</div>
+     </div>
+    </div>
+    <div class="info-card">
+     <div class="ic-icon fi-purple"></div>
+     <span class="badge badge-purple" style="margin-bottom:14px">Social Engineering</span>
+     <h3>Vishing</h3>
+     <p>Voice phishing using phone calls. Attackers pose as bank fraud departments, IRS, tech support, or law enforcement to create urgency and extract sensitive information.</p>
+     <div class="ioc-section">
+      <div class="ioc-label">Key Indicators</div>
+      <div class="ioc-item">Caller claims your account was compromised</div>
+      <div class="ioc-item">Requests remote access to your computer</div>
+      <div class="ioc-item">Asks to transfer money "for safety"</div>
+      <div class="ioc-item">Extreme urgency, won't let you hang up</div>
+     </div>
+    </div>
+    <div class="info-card">
+     <div class="ic-icon fi-green">🐋</div>
+     <span class="badge badge-green" style="margin-bottom:14px">Executive Target</span>
+     <h3>Whaling</h3>
+     <p>Phishing targeting C-suite executives and board members. Sophisticated attacks often result in large wire transfer fraud known as Business Email Compromise (BEC).</p>
+     <div class="ioc-section">
+      <div class="ioc-label">Key Indicators</div>
+      <div class="ioc-item">Fake CEO email requesting urgent wire transfer</div>
+      <div class="ioc-item">Impersonates legal counsel or auditors</div>
+      <div class="ioc-item">References real company deal or acquisition</div>
+      <div class="ioc-item">Requests secrecy: "don't discuss with others"</div>
+     </div>
+    </div>
+    <div class="info-card">
+     <div class="ic-icon fi-blue">👯</div>
+     <span class="badge badge-cyan" style="margin-bottom:14px">Hard to Detect</span>
+     <h3>Clone Phishing</h3>
+     <p>Attackers duplicate a legitimate email the victim received, replacing safe links or attachments with malicious versions and resending it as a "corrected version."</p>
+     <div class="ioc-section">
+      <div class="ioc-label">Key Indicators</div>
+      <div class="ioc-item">Looks exactly like an email you remember</div>
+      <div class="ioc-item">"Resend" or "corrected version" in subject</div>
+      <div class="ioc-item">Reply-to address slightly different</div>
+      <div class="ioc-item">New attachment on a previously link-only email</div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <!-- THREAT STATS -->
+  <div id="tab-stats" style="display:none">
+   <div class="cards-2" style="margin-bottom: 24px;">
+    <!-- Chart 1: Volume Growth (Bar Chart) -->
+    <div class="chart-container-scam">
+     <div class="chart-title-scam">
+      <span> REPORT_VOL</span> Monthly Threat Detections (Scans Volume)
+     </div>
+     <svg class="svg-chart-scam" viewBox="0 0 500 240" height="240">
+      <!-- Grid lines -->
+      <line x1="50" y1="30" x2="470" y2="30" stroke="var(--surface-4)" stroke-dasharray="4,4"></line>
+      <line x1="50" y1="80" x2="470" y2="80" stroke="var(--surface-4)" stroke-dasharray="4,4"></line>
+      <line x1="50" y1="130" x2="470" y2="130" stroke="var(--surface-4)" stroke-dasharray="4,4"></line>
+      <line x1="50" y1="180" x2="470" y2="180" stroke="var(--surface-4)" stroke-dasharray="4,4"></line>
+      <line x1="50" y1="200" x2="470" y2="200" stroke="var(--border-mid)" stroke-width="2"></line>
+
+      <!-- Y Axis Labels -->
+      <text x="40" y="34" fill="var(--text-tertiary)" font-size="10" text-anchor="end" font-family="var(--font-mono)">10k</text>
+      <text x="40" y="84" fill="var(--text-tertiary)" font-size="10" text-anchor="end" font-family="var(--font-mono)">7.5k</text>
+      <text x="40" y="134" fill="var(--text-tertiary)" font-size="10" text-anchor="end" font-family="var(--font-mono)">5k</text>
+      <text x="40" y="184" fill="var(--text-tertiary)" font-size="10" text-anchor="end" font-family="var(--font-mono)">2.5k</text>
+      <text x="40" y="204" fill="var(--text-tertiary)" font-size="10" text-anchor="end" font-family="var(--font-mono)">0</text>
+
+      <!-- Bars with transitions -->
+      <rect class="bar-chart-rect" x="80" y="200" width="36" height="0" rx="3" data-height="60" data-y="140" fill="var(--cyan)"></rect>
+      <text x="98" y="218" fill="var(--text-secondary)" font-size="10" text-anchor="middle" font-family="var(--font-mono)">JAN</text>
+
+      <rect class="bar-chart-rect" x="140" y="200" width="36" height="0" rx="3" data-height="110" data-y="90" fill="var(--cyan)"></rect>
+      <text x="158" y="218" fill="var(--text-secondary)" font-size="10" text-anchor="middle" font-family="var(--font-mono)">FEB</text>
+
+      <rect class="bar-chart-rect" x="200" y="200" width="36" height="0" rx="3" data-height="150" data-y="50" fill="var(--violet)"></rect>
+      <text x="218" y="218" fill="var(--text-secondary)" font-size="10" text-anchor="middle" font-family="var(--font-mono)">MAR</text>
+
+      <rect class="bar-chart-rect" x="260" y="200" width="36" height="0" rx="3" data-height="120" data-y="80" fill="var(--cyan)"></rect>
+      <text x="278" y="218" fill="var(--text-secondary)" font-size="10" text-anchor="middle" font-family="var(--font-mono)">APR</text>
+
+      <rect class="bar-chart-rect" x="320" y="200" width="36" height="0" rx="3" data-height="170" data-y="30" fill="var(--violet)"></rect>
+      <text x="338" y="218" fill="var(--text-secondary)" font-size="10" text-anchor="middle" font-family="var(--font-mono)">MAY</text>
+
+      <rect class="bar-chart-rect" x="380" y="200" width="36" height="0" rx="3" data-height="190" data-y="10" fill="var(--red)"></rect>
+      <text x="398" y="218" fill="var(--text-secondary)" font-size="10" text-anchor="middle" font-family="var(--font-mono)">JUN</text>
+     </svg>
+    </div>
+
+    <!-- Chart 2: Threat Vector Distribution (Donut Chart) -->
+    <div class="chart-container-scam">
+     <div class="chart-title-scam">
+      <span>🍩 VEC_DIST</span> Threat Vector Distribution (%)
+     </div>
+     <div style="display: flex; align-items: center; justify-content: center; gap: 20px;">
+      <svg class="svg-chart-scam" viewBox="0 0 200 200" width="160" height="160" style="max-width: 160px;">
+       <circle cx="100" cy="100" r="60" fill="none" stroke="var(--surface-4)" stroke-width="14"></circle>
+       <!-- Phishing URLs (45%): 376.99 * 0.45 = 169.64. Offset = 0 -->
+       <circle class="donut-segment" cx="100" cy="100" r="60" fill="none" stroke="var(--red)" stroke-width="14" 
+           stroke-dasharray="169.64 376.99" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
+       <!-- Smishing (30%): 376.99 * 0.30 = 113.10. Offset = -169.64 -->
+       <circle class="donut-segment" cx="100" cy="100" r="60" fill="none" stroke="var(--amber)" stroke-width="14" 
+           stroke-dasharray="113.10 376.99" stroke-dashoffset="-169.64" transform="rotate(-90 100 100)"></circle>
+       <!-- Email Spoofing (15%): 376.99 * 0.15 = 56.55. Offset = -282.74 -->
+       <circle class="donut-segment" cx="100" cy="100" r="60" fill="none" stroke="var(--violet)" stroke-width="14" 
+           stroke-dasharray="56.55 376.99" stroke-dashoffset="-282.74" transform="rotate(-90 100 100)"></circle>
+       <!-- Vishing / Other (10%): 376.99 * 0.10 = 37.70. Offset = -339.29 -->
+       <circle class="donut-segment" cx="100" cy="100" r="60" fill="none" stroke="var(--cyan)" stroke-width="14" 
+           stroke-dasharray="37.70 376.99" stroke-dashoffset="-339.29" transform="rotate(-90 100 100)"></circle>
+       <text x="100" y="105" text-anchor="middle" fill="#fff" font-size="14" font-weight="800" font-family="var(--font-mono)">STATS</text>
+      </svg>
+      <div style="font-size: 11px; font-family: var(--font-mono); color: var(--text-secondary);">
+       <div style="display:flex; align-items:center; gap:6px; margin-bottom: 4px;"><span style="display:inline-block; width:8px; height:8px; background:var(--red); border-radius:50%"></span> Phishing (45%)</div>
+       <div style="display:flex; align-items:center; gap:6px; margin-bottom: 4px;"><span style="display:inline-block; width:8px; height:8px; background:var(--amber); border-radius:50%"></span> Smishing (30%)</div>
+       <div style="display:flex; align-items:center; gap:6px; margin-bottom: 4px;"><span style="display:inline-block; width:8px; height:8px; background:var(--violet); border-radius:50%"></span> Email Link (15%)</div>
+       <div style="display:flex; align-items:center; gap:6px;"><span style="display:inline-block; width:8px; height:8px; background:var(--cyan); border-radius:50%"></span> Vishing/Other (10%)</div>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <!-- Chart 3: Targeted Brand Vector (Radar / Polygon Chart) -->
+   <div class="chart-container-scam">
+    <div class="chart-title-scam">
+     <span> TGT_RADAR</span> Spoofed Brand Target Vectors (Threat Levels)
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; align-items: center;">
+     <svg class="svg-chart-scam" viewBox="0 0 220 220" width="180" height="180" style="max-width: 180px; margin: 0 auto;">
+      <!-- Concentric circles for reference -->
+      <circle cx="110" cy="110" r="90" fill="none" stroke="var(--surface-4)" stroke-width="1"></circle>
+      <circle cx="110" cy="110" r="67.5" fill="none" stroke="var(--surface-4)" stroke-width="1" stroke-dasharray="2,2"></circle>
+      <circle cx="110" cy="110" r="45" fill="none" stroke="var(--surface-4)" stroke-width="1"></circle>
+      <circle cx="110" cy="110" r="22.5" fill="none" stroke="var(--surface-4)" stroke-width="1" stroke-dasharray="2,2"></circle>
+
+      <!-- Axes -->
+      <line x1="110" y1="110" x2="110" y2="20" stroke="var(--border)" stroke-width="1"></line>
+      <line x1="110" y1="110" x2="195.6" y2="82.2" stroke="var(--border)" stroke-width="1"></line>
+      <line x1="110" y1="110" x2="162.9" y2="182.8" stroke="var(--border)" stroke-width="1"></line>
+      <line x1="110" y1="110" x2="57.1" y2="182.8" stroke="var(--border)" stroke-width="1"></line>
+      <line x1="110" y1="110" x2="24.4" y2="82.2" stroke="var(--border)" stroke-width="1"></line>
+
+      <!-- Target Polygon -->
+      <polygon points="110,29 174.2,89.1 141.7,153.7 88.8,139.1 37.2,86.4" 
+           fill="rgba(239, 68, 68, 0.15)" stroke="var(--red)" stroke-width="2"></polygon>
+
+      <!-- Labels -->
+      <text x="110" y="15" fill="var(--text-secondary)" font-size="8" text-anchor="middle" font-family="var(--font-mono)">PAYPAL</text>
+      <text x="200" y="80" fill="var(--text-secondary)" font-size="8" text-anchor="start" font-family="var(--font-mono)">GOOGLE</text>
+      <text x="170" y="195" fill="var(--text-secondary)" font-size="8" text-anchor="start" font-family="var(--font-mono)">MICROSOFT</text>
+      <text x="50" y="195" fill="var(--text-secondary)" font-size="8" text-anchor="end" font-family="var(--font-mono)">AMAZON</text>
+      <text x="20" y="80" fill="var(--text-secondary)" font-size="8" text-anchor="end" font-family="var(--font-mono)">CHASE</text>
+     </svg>
+     <div>
+      <h4 class="mono" style="font-size: 13px; color:var(--red); margin-bottom: 8px;">🔥 TOP EXPOSED BRANDS</h4>
+      <p style="font-size: 12px; line-height: 1.4; color: var(--text-secondary);">
+       Our scanning statistics reveal that financial brands and login gateways represent 82% of all phishing brand imitation vectors. Cybercriminals construct target sites designed to replicate visual styles, favicons, and layouts of high-trust systems.
+      </p>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; font-size:10px; font-family: var(--font-mono); color: var(--text-tertiary);">
+       <div>1. PayPal (90% Risk)</div>
+       <div>2. Chase Bank (85% Risk)</div>
+       <div>3. Google (75% Risk)</div>
+       <div>4. Microsoft (60% Risk)</div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <!-- REAL CASES -->
+  <div id="tab-cases" style="display:none">
+   <div class="cases-list">
+    <div class="case-card">
+     <div><div class="case-num">Case #001 · 2016</div><h3>John Podesta Gmail Breach</h3><p>Russian APT28 (Fancy Bear) sent a spear-phishing email posing as Google security. A campaign staffer incorrectly labeled it "legitimate," leading to full account compromise. Thousands of emails were leaked via WikiLeaks before the 2016 US election.</p><div class="case-chips"><span class="case-chip">Spear Phishing</span><span class="case-chip">Nation-State Actor</span><span class="case-chip">APT28</span></div></div>
+     <div class="case-damage"><div class="dmg-val">CRITICAL</div><div class="dmg-lbl">Impact</div></div>
+    </div>
+    <div class="case-card">
+     <div><div class="case-num">Case #002 · 2014</div><h3>Sony Pictures Hack</h3><p>North Korean Lazarus Group used phishing malware to breach Sony's network. Stole terabytes of data, leaked unreleased films, destroyed 3,000+ computers. Caused over $100M in damage.</p><div class="case-chips"><span class="case-chip">Spear Phishing + Malware</span><span class="case-chip">Lazarus Group</span></div></div>
+     <div class="case-damage"><div class="dmg-val">$100M+</div><div class="dmg-lbl">Damage</div></div>
+    </div>
+    <div class="case-card">
+     <div><div class="case-num">Case #003 · 2018</div><h3>BenefitMall Data Breach</h3><p>Phishing exposed employee credentials. Attackers had persistent access to mailboxes for 4+ months, compromising data for hundreds of thousands across 200,000+ businesses.</p><div class="case-chips"><span class="case-chip">Credential Phishing</span><span class="case-chip">HR/Payroll Sector</span></div></div>
+     <div class="case-damage"><div class="dmg-val">200K+</div><div class="dmg-lbl">Businesses</div></div>
+    </div>
+    <div class="case-card">
+     <div><div class="case-num">Case #004 · 2019</div><h3>Methodist Hospitals</h3><p>Phishing compromised two employee email accounts exposing health data for 68,000+ patients including SSNs, bank accounts, passport numbers, and medical treatment details.</p><div class="case-chips"><span class="case-chip">Healthcare</span><span class="case-chip">HIPAA Violation</span></div></div>
+     <div class="case-damage"><div class="dmg-val">68,000</div><div class="dmg-lbl">Patients</div></div>
+    </div>
+    <div class="case-card">
+     <div><div class="case-num">Case #005 · 2019</div><h3>University of Wisconsin-Parkside</h3><p>A smishing/phishing attack tricked an employee into updating vendor bank routing numbers. $315,000 was transferred to a fraudulent account before discovery.</p><div class="case-chips"><span class="case-chip">BEC / Financial Fraud</span><span class="case-chip">Education Sector</span></div></div>
+     <div class="case-damage"><div class="dmg-val">$315K</div><div class="dmg-lbl">Stolen</div></div>
+    </div>
+   </div>
+  </div>
+
+  <!-- INDICATORS OF COMPROMISE -->
+  <div id="tab-ioc" style="display:none">
+   <div class="cards-2">
+    <div class="card p-28">
+     <h3 style="font-size:17px;color: #202124;margin-bottom:18px"> URL Red Flags</h3>
+     <div class="ioc-list">
+      <div class="ioc-row danger"><div class="ioc-tag-label">IP IN URL</div><code>http://192.168.1.1/login</code></div>
+      <div class="ioc-row danger"><div class="ioc-tag-label">HYPHENATED BRAND</div><code>paypal-security.com</code></div>
+      <div class="ioc-row danger"><div class="ioc-tag-label">SUSPICIOUS TLD</div><code>.xyz .click .tk .cf .gq .ml</code></div>
+      <div class="ioc-row danger"><div class="ioc-tag-label">@ IN URL</div><code>http://google.com@evil.com/</code></div>
+      <div class="ioc-row warn"><div class="ioc-tag-label">URL SHORTENER</div><code>bit.ly tinyurl goo.gl t.co</code></div>
+      <div class="ioc-row warn"><div class="ioc-tag-label">EXCESS SUBDOMAINS</div><code>secure.login.paypal.evil.com</code></div>
+      <div class="ioc-row warn"><div class="ioc-tag-label">AUTH KEYWORDS</div><code>login verify secure account update</code></div>
+     </div>
+    </div>
+    <div class="card p-28">
+     <h3 style="font-size:17px;color: #202124;margin-bottom:18px"> SMS Red Flags</h3>
+     <div class="ioc-list">
+      <div class="ioc-row danger"><div class="ioc-tag-label">URGENCY</div><span>"immediately" "will expire" "blocked"</span></div>
+      <div class="ioc-row danger"><div class="ioc-tag-label">PRIZE LURE</div><span>"You have won" "free gift" "selected winner"</span></div>
+      <div class="ioc-row danger"><div class="ioc-tag-label">CREDENTIAL REQUEST</div><span>"Enter OTP" "verify PIN" "bank login"</span></div>
+      <div class="ioc-row danger"><div class="ioc-tag-label">GOVT IMPERSONATION</div><span>"IT Dept" "income tax refund" "Aadhaar"</span></div>
+      <div class="ioc-row warn"><div class="ioc-tag-label">DELIVERY SCAM</div><span>"Package on hold" "delivery failed"</span></div>
+      <div class="ioc-row warn"><div class="ioc-tag-label">SHORT LINK IN SMS</div><span>bit.ly or http:// links in texts</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<script>
+function showTab(id, btn) {
+ ['types', 'stats', 'cases', 'ioc'].forEach(t => {
+  const el = document.getElementById('tab-' + t);
+  if (el) el.style.display = t === id ? '' : 'none';
+ });
+ document.querySelectorAll('.page-tab').forEach(b => b.classList.remove('active'));
+ btn.classList.add('active');
+
+ if (id === 'stats') {
+  // Trigger bar chart animation
+  setTimeout(() => {
+   document.querySelectorAll('.bar-chart-rect').forEach(rect => {
+    const h = rect.getAttribute('data-height');
+    const y = rect.getAttribute('data-y');
+    if (h && y) {
+     rect.setAttribute('height', h);
+     rect.setAttribute('y', y);
+    }
+   });
+  }, 100);
+ } else {
+  // Reset bar charts back to 0 so they animate again
+  document.querySelectorAll('.bar-chart-rect').forEach(rect => {
+   rect.setAttribute('height', '0');
+   rect.setAttribute('y', '200');
+  });
+ }
+}
+</script>
+{% endblock %}

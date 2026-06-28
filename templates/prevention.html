@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Prevention{% endblock %}
+{% block content %}
+<section class="section">
+ <div class="container">
+  <div class="section-head">
+   <span class="label">// Defense & Prevention</span>
+   <h2>Your Shield Against <span style="color:var(--green)">Attacks</span></h2>
+   <p>Actionable strategies, checklists, and training to protect yourself and your organization</p>
+  </div>
+
+  <div class="prev-banner">
+   <div>
+    <h2>Prevention Starts with Awareness</h2>
+    <p>The single most effective defense against phishing and smishing is human awareness. 85% of cyberattacks begin with social engineering — training breaks the attack chain before it reaches technical defenses.</p>
+   </div>
+   <div class="prev-stats">
+    <div class="ps-box"><div class="ps-num">85%</div><div class="ps-desc">of breaches involve human element</div></div>
+    <div class="ps-box"><div class="ps-num">70%</div><div class="ps-desc">reduction in clicks with training</div></div>
+    <div class="ps-box"><div class="ps-num">4.9s</div><div class="ps-desc">average time to click phishing link</div></div>
+    <div class="ps-box"><div class="ps-num">$10M</div><div class="ps-desc">average BEC attack payout</div></div>
+   </div>
+  </div>
+
+  <div class="page-tabs">
+   <button class="page-tab active" onclick="showPTab('steps',this)">Step-by-Step Guide</button>
+   <button class="page-tab" onclick="showPTab('redflags',this)">Red Flags</button>
+   <button class="page-tab" onclick="showPTab('checklist',this)">Security Checklist</button>
+  </div>
+
+  <!-- STEPS -->
+  <div id="ptab-steps">
+   <div class="steps-grid">
+    <div class="step-card"><span class="step-n">01</span><div><h4>Verify Before You Click</h4><p>Hover over links to preview the real destination. Check that the domain exactly matches the expected organization — one character off is a red flag.</p></div></div>
+    <div class="step-card"><span class="step-n">02</span><div><h4>Enable Multi-Factor Authentication</h4><p>MFA blocks 99.9% of automated attacks. Even if credentials are stolen via phishing, attackers cannot log in without the second factor.</p></div></div>
+    <div class="step-card"><span class="step-n">03</span><div><h4>Use a Password Manager</h4><p>Password managers auto-fill credentials only on the correct domain — they won't fill in on paypa1.com. Highly effective anti-phishing control.</p></div></div>
+    <div class="step-card"><span class="step-n">04</span><div><h4>Keep Software Updated</h4><p>Phishing emails often deliver malware via browser exploits. Keep browsers, OS, and antivirus updated to close known vulnerabilities.</p></div></div>
+    <div class="step-card"><span class="step-n">05</span><div><h4>Slow Down on Urgency</h4><p>Phishing weaponizes urgency to bypass rational thinking. Always pause and verify urgent requests through official channels independently.</p></div></div>
+    <div class="step-card"><span class="step-n">06</span><div><h4>Report Suspicious Messages</h4><p>Forward smishing texts to 7726 (SPAM). Report phishing emails using the Report Phishing button in Gmail/Outlook. Report sites to Google Safe Browsing.</p></div></div>
+    <div class="step-card"><span class="step-n">07</span><div><h4>Deploy Email Authentication</h4><p>For organizations: implement SPF, DKIM, and DMARC records. These prevent attackers from spoofing your domain in outgoing phishing campaigns.</p></div></div>
+    <div class="step-card"><span class="step-n">08</span><div><h4>Run Phishing Simulations</h4><p>Organizations should run regular simulated phishing campaigns to measure awareness and identify who needs additional training after failures.</p></div></div>
+   </div>
+  </div>
+
+  <!-- RED FLAGS -->
+  <div id="ptab-redflags" style="display:none">
+   <div class="redflags-grid">
+    <div class="rf-card"><div class="rf-dot"></div><div><h4>Generic Greetings</h4><p>"Dear Customer" or "Dear User" — legitimate services that have your account know your name.</p></div></div>
+    <div class="rf-card"><div class="rf-dot"></div><div><h4>Mismatched Domain</h4><p>support@paypal-security.com instead of support@paypal.com. Domain after @ is the real sender identity.</p></div></div>
+    <div class="rf-card"><div class="rf-dot"></div><div><h4>Shortened URLs</h4><p>Bit.ly, TinyURL hide the real destination. Always expand shortened URLs before clicking.</p></div></div>
+    <div class="rf-card"><div class="rf-dot"></div><div><h4>OTP / PIN Requests</h4><p>No legitimate bank, government agency, or tech company will ever ask for OTP, PIN, or password via SMS or email.</p></div></div>
+    <div class="rf-card"><div class="rf-dot"></div><div><h4>Poor Grammar</h4><p>Typos and awkward phrasing indicate less-sophisticated attacks — but well-crafted attacks may look perfect.</p></div></div>
+    <div class="rf-card"><div class="rf-dot"></div><div><h4>Artificial Urgency</h4><p>"Account deleted in 24 hours" — urgency prevents rational thinking. Always verify via official channels first.</p></div></div>
+    <div class="rf-card"><div class="rf-dot"></div><div><h4>Unexpected Attachments</h4><p>Unsolicited .exe, .zip, .doc with macros, or .pdf files from unknown senders should never be opened.</p></div></div>
+    <div class="rf-card"><div class="rf-dot"></div><div><h4>HTTP (Not HTTPS)</h4><p>Legitimate login pages always use HTTPS — but HTTPS alone doesn't guarantee safety, phishers obtain SSL certificates too.</p></div></div>
+   </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div id="ptab-checklist" style="display:none">
+   <div style="max-width:640px">
+    <p style="font-size:14px;color: #5f6368;margin-bottom:20px">Click each item to mark it complete:</p>
+    <div class="checklist">
+     <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-mark">✓</span></div><div><h4>Enable 2FA on email accounts</h4><p>Gmail, Outlook, and all primary email accounts should have two-factor authentication enabled.</p></div></div>
+     <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-mark">✓</span></div><div><h4>Enable 2FA on banking apps</h4><p>All banking and financial apps should require a second verification step beyond password.</p></div></div>
+     <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-mark">✓</span></div><div><h4>Install a reputable antivirus</h4><p>Keep antivirus software updated to catch malware that phishing emails may deliver.</p></div></div>
+     <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-mark">✓</span></div><div><h4>Use a password manager</h4><p>Password managers auto-fill only on correct domains, blocking phishing sites from harvesting credentials.</p></div></div>
+     <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-mark">✓</span></div><div><h4>Keep browser and OS updated</h4><p>Software updates patch security vulnerabilities that malware exploits after phishing links are clicked.</p></div></div>
+     <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-mark">✓</span></div><div><h4>Know how to report phishing</h4><p>Know how to forward phishing SMS (7726), report phishing emails, and report websites to Google Safe Browsing.</p></div></div>
+     <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-mark">✓</span></div><div><h4>Complete the PhishGuard Quiz</h4><p>Test your phishing detection skills with our interactive quiz to know your awareness level.</p></div></div>
+     <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-mark">✓</span></div><div><h4>Inform family about smishing</h4><p>Share awareness about SMS scams with parents and elderly relatives who are frequent targets.</p></div></div>
+    </div>
+    <div class="check-progress mono">Progress: <span id="check-count" style="color:var(--green)">0 / 8</span> completed</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<script>
+function showPTab(id, btn) {
+ ['steps','redflags','checklist'].forEach(t => document.getElementById('ptab-'+t).style.display = t===id?'':'none');
+ document.querySelectorAll('.page-tab').forEach(b => b.classList.remove('active'));
+ btn.classList.add('active');
+}
+function toggleCheck(el) {
+ el.classList.toggle('checked');
+ document.getElementById('check-count').textContent = document.querySelectorAll('.check-item.checked').length + ' / 8';
+}
+</script>
+{% endblock %}

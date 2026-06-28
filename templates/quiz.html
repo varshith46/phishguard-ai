@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Phishing IQ Quiz{% endblock %}
+{% block content %}
+<section class="section">
+ <div class="container-sm">
+  <div class="section-head" style="margin-bottom:32px">
+   <span class="label">// Phishing IQ Test</span>
+   <h2>Test Your Cyber Awareness</h2>
+   <p>10 realistic scenarios — can you spot the phishing and smishing attacks?</p>
+  </div>
+  <div class="quiz-deck">
+   <div class="quiz-card-gamified" id="quiz-card">
+    <div id="quiz-body"></div>
+   </div>
+  </div>
+ </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

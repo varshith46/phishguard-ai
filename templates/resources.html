@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Resources{% endblock %}
+{% block content %}
+<section class="section">
+ <div class="container">
+  <div class="section-head">
+   <span class="label">// External Resources</span>
+   <h2>Report &amp; Learn More</h2>
+   <p>Official reporting channels, training platforms, and authoritative cybersecurity resources</p>
+  </div>
+
+  <div class="resources-grid">
+   <a class="resource-card" href="https://safebrowsing.google.com/safebrowsing/report_phish/?hl=en" target="_blank" rel="noopener">
+    <span style="font-size:28px"></span><h4>Google Safe Browsing</h4>
+    <p>Report phishing websites directly to Google's Safe Browsing database to protect all users</p>
+    <span class="resource-link">→ safebrowsing.google.com</span>
+   </a>
+   <a class="resource-card" href="https://support.google.com/websearch/answer/106318" target="_blank" rel="noopener">
+    <span style="font-size:28px"></span><h4>Google Phishing Guide</h4>
+    <p>Google's comprehensive guide to recognizing and reporting phishing attempts</p>
+    <span class="resource-link">→ support.google.com</span>
+   </a>
+   <a class="resource-card" href="https://www.phishingbox.com/phishing-iq-test" target="_blank" rel="noopener">
+    <span style="font-size:28px"></span><h4>PhishingBox IQ Test</h4>
+    <p>Interactive test using real-world phishing examples to test your detection skills</p>
+    <span class="resource-link">→ phishingbox.com</span>
+   </a>
+   <a class="resource-card" href="https://www.intradyn.com/phishing-quiz/" target="_blank" rel="noopener">
+    <span style="font-size:28px"></span><h4>Intradyn Phishing Quiz</h4>
+    <p>Interactive quiz for phishing awareness training with detailed explanations</p>
+    <span class="resource-link">→ intradyn.com</span>
+   </a>
+   <a class="resource-card" href="https://www.cisa.gov/topics/cybersecurity-best-practices/phishing" target="_blank" rel="noopener">
+    <span style="font-size:28px"></span><h4>CISA Phishing Guide</h4>
+    <p>US CISA official best practices and reporting portal for phishing threats</p>
+    <span class="resource-link">→ cisa.gov</span>
+   </a>
+   <a class="resource-card" href="https://www.ftc.gov/news-events/topics/identity-theft/phishing-scams" target="_blank" rel="noopener">
+    <span style="font-size:28px"></span><h4>FTC Scam Resources</h4>
+    <p>Federal Trade Commission guidance on recognizing scams and reporting fraud</p>
+    <span class="resource-link">→ ftc.gov</span>
+   </a>
+   <a class="resource-card" href="https://haveibeenpwned.com" target="_blank" rel="noopener">
+    <span style="font-size:28px"></span><h4>Have I Been Pwned?</h4>
+    <p>Check if your email has been exposed in known data breaches</p>
+    <span class="resource-link">→ haveibeenpwned.com</span>
+   </a>
+   <a class="resource-card" href="https://www.virustotal.com" target="_blank" rel="noopener">
+    <span style="font-size:28px"></span><h4>VirusTotal</h4>
+    <p>Analyze suspicious URLs, IPs, and files with 70+ antivirus engines</p>
+    <span class="resource-link">→ virustotal.com</span>
+   </a>
+   <a class="resource-card" href="https://urlscan.io" target="_blank" rel="noopener">
+    <span style="font-size:28px"></span><h4>urlscan.io</h4>
+    <p>Free URL scanner that screenshots and analyzes any suspicious website</p>
+    <span class="resource-link">→ urlscan.io</span>
+   </a>
+  </div>
+
+  <div class="card p-32" style="margin-top:40px">
+   <h3 style="font-size:20px;font-weight:700;color: #202124;margin-bottom:10px"> Emergency Reporting Contacts</h3>
+   <p style="font-size:14px;color: #5f6368;margin-bottom:20px">If you've been a victim of a phishing or smishing attack:</p>
+   <div class="report-grid">
+    <div class="report-box">
+     <div class="mono" style="font-size:10px;color: #1a73e8;margin-bottom:6px">INDIA</div>
+     <div style="font-size:13px;color: #202124;font-weight:600;margin-bottom:4px">Cyber Crime Portal</div>
+     <div class="mono" style="font-size:11px;color: #5f6368">cybercrime.gov.in · Helpline: 1930</div>
+    </div>
+    <div class="report-box">
+     <div class="mono" style="font-size:10px;color: #1a73e8;margin-bottom:6px">USA</div>
+     <div style="font-size:13px;color: #202124;font-weight:600;margin-bottom:4px">IC3 / FTC ReportFraud</div>
+     <div class="mono" style="font-size:11px;color: #5f6368">ic3.gov · reportfraud.ftc.gov</div>
+    </div>
+    <div class="report-box">
+     <div class="mono" style="font-size:10px;color: #1a73e8;margin-bottom:6px">SMS SPAM (Universal)</div>
+     <div style="font-size:13px;color: #202124;font-weight:600;margin-bottom:4px">Forward to 7726</div>
+     <div class="mono" style="font-size:11px;color: #5f6368">Works in India, US, UK, Australia</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+{% endblock %}

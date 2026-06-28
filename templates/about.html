@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="section">
+ <div class="container">
+  <div class="section-head">
+   <span class="label">// Project Information</span>
+   <h2>About PhishGuard AI</h2>
+  </div>
+
+  <div class="about-hero">
+   <span class="badge badge-cyan" style="margin-bottom:20px">Final Year Project — CSE, BIHER</span>
+   <h2>PhishGuard AI: A Hybrid Machine Learning and Large Language Model Approach for Real-Time Phishing and Smishing Detection</h2>
+   <p>An AI-powered web platform protecting users from phishing websites and SMS smishing attacks using machine learning classification and advanced threat analysis.</p>
+  </div>
+
+  <div class="cards-2" style="margin-bottom:24px">
+   <div class="card p-28">
+    <h3 style="font-size:17px;color: #202124;margin-bottom:14px"> Project Objective</h3>
+    <p style="font-size:13px;color: #5f6368;line-height:1.75">Phishing and smishing account for over 36% of all data breaches globally. This project provides accessible, real-time threat detection for individuals and organizations using ML classification augmented by advanced AI for explainable, conversational threat reporting.</p>
+   </div>
+   <div class="card p-28">
+    <h3 style="font-size:17px;color: #202124;margin-bottom:14px"> Technical Methodology</h3>
+    <p style="font-size:13px;color: #5f6368;line-height:1.75">Gradient Boosting Classifier trained on 11,000+ labeled URLs with 30 features: domain age, SSL validity, URL entropy, redirect count, special character frequency, and domain similarity scores.</p>
+    <div class="tech-stack">
+     <span class="tech-tag highlight">Python / Flask</span><span class="tech-tag highlight">Gradient Boosting</span>
+     <span class="tech-tag highlight">LLM Integration</span><span class="tech-tag">Scikit-learn</span>
+     <span class="tech-tag">NumPy / Pandas</span><span class="tech-tag">Pickle</span>
+    </div>
+   </div>
+   <div class="card p-28">
+    <h3 style="font-size:17px;color: #202124;margin-bottom:14px"> AI Integration</h3>
+    <p style="font-size:13px;color: #5f6368;line-height:1.75">Advanced LLM integration provides deep natural-language threat analysis beyond ML classification. It explains why a URL or SMS is dangerous, gives actionable recommendations, and serves as an on-demand cybersecurity expert assistant.</p>
+   </div>
+   <div class="card p-28">
+    <h3 style="font-size:17px;color: #202124;margin-bottom:14px"> Model Performance</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+     <div style="display:flex;justify-content:space-between"><span class="mono" style="font-size:12px;color: #5f6368">Accuracy</span><span class="mono" style="font-size:13px;font-weight:700;color:var(--green)">97.3%</span></div>
+     <div style="display:flex;justify-content:space-between"><span class="mono" style="font-size:12px;color: #5f6368">Precision</span><span class="mono" style="font-size:13px;font-weight:700;color: #1a73e8">96.8%</span></div>
+     <div style="display:flex;justify-content:space-between"><span class="mono" style="font-size:12px;color: #5f6368">Recall</span><span class="mono" style="font-size:13px;font-weight:700;color: #1a73e8">97.1%</span></div>
+     <div style="display:flex;justify-content:space-between"><span class="mono" style="font-size:12px;color: #5f6368">F1-Score</span><span class="mono" style="font-size:13px;font-weight:700;color:var(--amber)">97.0%</span></div>
+    </div>
+   </div>
+  </div>
+
+  <!-- TEAM -->
+  <div class="team-section">
+   <h2>Development Team</h2>
+   <p>Final Year Students — Computer Science and Engineering, BIHER Chennai</p>
+   <div class="team-grid">
+    <div class="team-card"><div class="team-av" style="background:linear-gradient(135deg,var(--cyan),#0055cc)">JS</div><h4>J Varshith Sai</h4><p>Lead Developer</p></div>
+    <div class="team-card"><div class="team-av" style="background:linear-gradient(135deg,var(--red),#cc0033)">SJ</div><h4>A Sai Joushik</h4><p>ML Engineer</p></div>
+    <div class="team-card"><div class="team-av" style="background:linear-gradient(135deg,var(--green),#006633)">BR</div><h4>K Bhavin Reddy</h4><p>Frontend Dev</p></div>
+    <div class="team-card"><div class="team-av" style="background:linear-gradient(135deg,var(--amber),#cc6600)">TP</div><h4>G Tharunprasad</h4><p>Data Analyst</p></div>
+   </div>
+   <div class="guide-card">
+    <div class="guide-av">👩‍🏫</div>
+    <div>
+     <h4 style="font-size:15px;font-weight:700;color: #202124;margin-bottom:2px">MS. V Kanchana</h4>
+     <p class="mono" style="font-size:10px;color:var(--amber)">Project Guide & Mentor</p>
+     <span style="font-size:12px;color: #5f6368;display:block;margin-top:4px">Department of CSE, BIHER Chennai</span>
+    </div>
+   </div>
+  </div>
+
+  <div class="card p-28">
+   <h3 style="font-size:17px;color: #202124;margin-bottom:12px"> Institution</h3>
+   <p style="font-size:14px;color: #5f6368;line-height:1.7"><strong style="color: #202124">Bharath Institute of Higher Education and Research (BIHER)</strong> — A Deemed University accredited with NAAC A+ grade. Located in Chennai, Tamil Nadu, India. Department of Computer Science and Engineering, B.E. Program.</p>
+  </div>
+ </div>
+</section>
+{% endblock %}
